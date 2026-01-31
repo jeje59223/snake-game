@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Snake Game - Exercice</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background-color: #222;
+      font-family: Arial, sans-serif;
+      flex-direction: column;
+    }
+
+    canvas {
+      border: 2px solid #fff;
+      background-color: #000;
+    }
+
+    .score {
+      color: #fff;
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+
+    .game-over {
+      color: #ff4444;
+      font-size: 20px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="score">Score: <span id="score">0</span></div>
+  <canvas id="gameCanvas" width="400" height="400"></canvas>
+  <div class="game-over" id="gameOver" style="display: none;">
+    Game Over! Appuyez sur Espace pour recommencer
+  </div>
+
+  <script>
+    /**
+     * EXERCICE: CONSTRUIRE UNE BOUCLE DE JEU
+     * 
+     * 1. INIT - Initialiser le jeu
+     * 2. INPUT - Gérer les événements clavier
+     * 3. GAME LOOP - Update + Render en continu
+     */
+
+    // === RÉCUPÉRATION DES ÉLÉMENTS DOM ===
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+    const scoreElement = document.getElementById('score');
+    const gameOverElement = document.getElementById('gameOver');
+
+    // === CONFIGURATION ===
+    const GRID_SIZE = 20;
+    const TILE_COUNT = canvas.width / GRID_SIZE;
+    const GAME_SPEED = 100;
+
+    // === ÉTAT DU JEU ===
+    // Tableau de segments du serpent
+    let snake = [{ x: 10, y: 10 }];
+    let dx = 0;
+    let dy = 0;
+    let food = { x: 15, y: 15 };
+    let score = 0;
+    let gameActive = false;
+
+    // ============================================
+    // EXERCICE 1: INITIALISATION
+    // ============================================
+    function init() {
+      // TODO: Initialiser le jeu
+    }
+
+    // ============================================
+    // EXERCICE 2: GESTION DES INPUTS
+    // ============================================
+    function handleKeyPress(e) {
+      // TODO: Gérer les touches du clavier pour changer la direction
+    }
+
+    // ============================================
+    // EXERCICE 3: GAME LOOP
+    // ============================================
+    function gameLoop() {
+      // TODO: Boucle de jeu principale
+    }
+
+    // ============================================
+    // EXERCICE 4: UPDATE (LOGIQUE DU JEU)
+    // ============================================
+    function update() {
+      // TODO: Calculer le nouvel état du jeu
+    }
+
+    // ============================================
+    // RENDER (AFFICHAGE) - Déjà implémenté
+    // ============================================
+    function draw() {
+      // Effacer le canvas
+      ctx.fillStyle = '#000';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Dessiner le serpent
+      ctx.fillStyle = '#0f0';
+      for (let segment of snake) {
+        ctx.fillRect(
+          segment.x * GRID_SIZE,
+          segment.y * GRID_SIZE,
+          GRID_SIZE - 2,
+          GRID_SIZE - 2
+        );
+      }
+
+      // Dessiner la nourriture
+      ctx.fillStyle = '#f00';
+      ctx.fillRect(
+        food.x * GRID_SIZE,
+        food.y * GRID_SIZE,
+        GRID_SIZE - 2,
+        GRID_SIZE - 2
+      );
+    }
+
+    // ============================================
+    // FONCTIONS UTILITAIRES
+    // ============================================
+    function generateFood() {
+      // TODO: Générer une position aléatoire pour la nourriture
+    }
+
+    function gameOver() {
+      // TODO: Terminer le jeu
+    }
+
+    function reset() {
+      // TODO: Redémarrer le jeu
+    }
+
+        // ============================================
+        // DÉMARRAGE
+        // ============================================
+        // TODO: Démarrer le jeu
+  </script>
+</body>
+
+</html>
