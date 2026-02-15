@@ -62,7 +62,7 @@
     // === CONFIGURATION ===
     const GRID_SIZE = 20;
     const TILE_COUNT = canvas.width / GRID_SIZE;
-    const GAME_SPEED = 100;
+    const GAME_SPEED = 1000;
 
     // === ÉTAT DU JEU ===
     // Tableau de segments du serpent
@@ -78,20 +78,58 @@
     // ============================================
     function init() {
       // TODO: Initialiser le jeu
+      dx = 0;
+      dy = 0;
+      gameActive = true
+      gameLoop()
     }
-
+    init();
     // ============================================
     // EXERCICE 2: GESTION DES INPUTS
     // ============================================
     function handleKeyPress(e) {
       // TODO: Gérer les touches du clavier pour changer la direction
+      switch (e.key) {
+        case "ArrowUp":
+        case "z":
+          // Logique pour monter
+          dy = -1;
+          dx = 0;
+          break;
+        case "ArrowDown":
+        case "s":
+          // Logique pour descendre
+          dy = 1;
+          dx = 0;
+          break;
+        case "ArrowLeft":
+        case "q":
+          // Logique pour aller à gauche
+          dx = -1;
+          dy = 0
+          break;
+        case "ArrowRight":
+        case "d":
+          // Logique pour aller à droite
+          dx = 1;
+          dy = 0;
+          break;
+      }
     }
+    window.addEventListener("keydown", handleKeyPress);
 
     // ============================================
     // EXERCICE 3: GAME LOOP
     // ============================================
     function gameLoop() {
       // TODO: Boucle de jeu principale
+      if (!gameActive) return;
+
+      update();
+
+      draw();
+
+      setTimeout(gameLoop, GAME_SPEED);
     }
 
     // ============================================
@@ -99,6 +137,9 @@
     // ============================================
     function update() {
       // TODO: Calculer le nouvel état du jeu
+      const newPosition = { x: snake[0].x + dx, y: snake[0].y + dy }
+      snake.unshift(newPosition)
+      snake.pop()
     }
 
     // ============================================
@@ -139,16 +180,23 @@
 
     function gameOver() {
       // TODO: Terminer le jeu
+      gameActive = false;
     }
 
     function reset() {
       // TODO: Redémarrer le jeu
+      snake = [{ x: 10, y: 10 }];
+      dx = 0;
+      dy = 0;
+      food = { x: 15, y: 15 };
+      score = 0;
+      gameActive = false;
     }
 
-        // ============================================
-        // DÉMARRAGE
-        // ============================================
-        // TODO: Démarrer le jeu
+    // ============================================
+    // DÉMARRAGE
+    // ============================================
+    // TODO: Démarrer le jeu
   </script>
 </body>
 
